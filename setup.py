@@ -14,8 +14,8 @@ setup(
     version='12.49.0',
     description='Vantiv eCommerce Python SDK',
     author='Vantiv eCommerce',
-    author_email='SDKSupport@worldpay.com',
-    url='https://vantiv.github.io/python/',
+    author_email='sdksupport@worldpay.com',
+    url='https://worldpay.github.io/vantiv/python/',
     packages=['vantivsdk', 'scripts'],
     install_requires=[
         'xmlschema',
@@ -57,30 +57,28 @@ setup(
     long_description='''Vantiv eCommerce Python SDK
 =============================
 
-.. _`Vantiv eCommerce`: http://support.worldpay.com/support/CNP-API/content/introduction.htm
+[Vantiv eCommerce]: https://docs.worldpay.com/apis/cnpapi
 
 About Vantiv eCommerce
 ----------------------
-`Vantiv eCommerce`_ powers the payment processing engines for leading companies that sell directly to consumers through  internet retail, direct response marketing (TV, radio and telephone), and online services. Vantiv eCommerce is the leading authority in card-not-present (CNP) commerce, transaction processing and merchant services.
+[Vantiv eCommerce] powers the payment processing engines for leading companies that sell directly to consumers through  internet retail, direct response marketing (TV, radio and telephone), and online services. Vantiv eCommerce is the leading authority in card-not-present (CNP) commerce, transaction processing and merchant services.
 
 
 About this SDK
 --------------
-The Vantiv eCommerce Python SDKt is a Python implementation of the `Vantiv eCommerce`_ XML API. This SDK was created to make it as easy as possible to connect to and process payments through Vantiv eCommerce. This SDK utilizes the HTTPS protocol to securely connect to Vantiv eCommerce.  Using the SDK requires coordination with the Vantiv eCommerce team to obtain credentials for accessing our systems.
+The Vantiv eCommerce Python SDK is a Python implementation of the [Vantiv eCommerce] XML API. This SDK was created to make it as easy as possible to connect to and process payments through Vantiv eCommerce. This SDK utilizes the HTTPS protocol to securely connect to Vantiv eCommerce.  Using the SDK requires coordination with the Vantiv eCommerce team to obtain credentials for accessing our systems.
 
-Each Python SDK release supports all of the functionality present in the associated Vantiv eCommerce XML version (e.g., 11.0.x supports Vantiv eCommerce XML v11.0). Please see the online copy of our XSD for Vantiv eCommerce XML to get more details on what the Vantiv eCommerce payments engine supports .
+Each Python SDK release supports all the functionality present in the associated Vantiv eCommerce XML version (e.g., 11.0.x supports Vantiv eCommerce XML v11.0). Please see the online copy of our XSD for Vantiv eCommerce XML to get more details on what the Vantiv eCommerce payments engine supports .
 
 This SDK was implemented to support the Python3 version 3.8 and later, and was created by Vantiv eCommerce. Its intended use is for online transaction processing utilizing your account on the Vantiv eCommerce payments engine.
 
 See LICENSE file for details on using this software.
 
-Source Code available from : https://github.com/Vantiv/vantiv-sdk-for-python
+Source Code available from : https://github.com/Worldpay/vantiv-sdk-for-python
 
-Examples can be found here https://github.com/Vantiv/vantiv-sdk-for-python/tree/master/samples
+Examples can be found here https://github.com/Worldpay/vantiv-sdk-for-python/tree/12.x/samples
 
-Detail documents can be found here http://vantivecommercepythonsdk.readthedocs.io/en/latest/
-
-Please contact `Vantiv eCommerce`_  to receive valid merchant credentials and determine which version of the SDK is right for your business requirements or if you require assistance in any other way.  You can reach us at sdksupport@Vantiv.com
+Please contact [Vantiv eCommerce]  to receive valid merchant credentials and determine which version of the SDK is right for your business requirements or if you require assistance in any other way. You can reach us at sdksupport@worldpay.com
 
 Dependencies
 ------------
@@ -94,15 +92,18 @@ Setup
 -----
 * Run vantiv_python_sdk_setup and answer the questions.
 
-.. code:: bash
+```bash
+vantiv_python_sdk_setup
+```
 
-   vantiv_python_sdk_setup
 
-EXAMPLE
--------
-Using dict
-..........
-.. code-block:: python
+EXAMPLES
+--------
+
+Using dict:
+----------
+
+```python
 
     #Example for SDK
     from __future__ import print_function, unicode_literals
@@ -182,10 +183,12 @@ Using dict
 
     print('Message: %s' % response['batchResponse']['authorizationResponse']['message'])
     print('CNPTransaction ID: %s' % response['batchResponse']['authorizationResponse']['cnpTxnId'])
+```
 
-Using object
-............
-.. code-block:: python
+Using object:
+------------
+
+```python
 
     #Example for SDK
     from __future__ import print_function, unicode_literals
@@ -276,6 +279,7 @@ Using object
 
     print('Message: %s' % response['batchResponse']['authorizationResponse']['message'])
     print('CNPTransaction ID: %s' % response['batchResponse']['authorizationResponse']['cnpTxnId'])
+```
 
 ''',
     long_description_content_type='text/markdown'

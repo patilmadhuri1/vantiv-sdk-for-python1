@@ -40,6 +40,7 @@ class TestVendorCredit(unittest.TestCase):
         transaction = fields.vendorCredit()
         transaction.id = 'ThisIsID'
         transaction.reportGroup = 'Default Report Group'
+        transaction.rtp = True
         transaction.fundingSubmerchantId = "value for fundingSubmerchantId"
         transaction.fundsTransferId = "value for fundsTransferId"
         transaction.vendorName = "Vantiv"

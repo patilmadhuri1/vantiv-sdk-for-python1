@@ -125,5 +125,44 @@ class TestEcheckCredit(unittest.TestCase):
         self.assertEquals('000', response['echeckCreditResponse']['response'])
         self.assertEquals('sandbox', response['echeckCreditResponse']['location'])
 
+    def test_echeck_credit_with_identity_bundle(self):
+        transaction = fields.echeckCredit()
+        transaction.reportGroup = 'Planets'
+        transaction.orderId = '12344'
+        transaction.amount = 106
+        transaction.secondaryAmount = 50
+        transaction.orderSource = 'ecommerce'
+        transaction.id = 'ThisIsID'
+
+        echeck = fields.echeckType()
+        echeck.accNum = '12345657890'
+        echeck.routingNum = '123456789'
+        echeck.checkNum = '123455'
+        echeck.accType = 'Checking'
+        echeck.accountId = 'account'
+        transaction.echeck = echeck
+
+        billtoaddress = fields.contact()
+        billtoaddress.firstName = 'Peter'
+        billtoaddress.lastName = 'Green'
+        billtoaddress.companyName = 'Green Co'
+        billtoaddress.phone = '999-999-9999'
+        transaction.billToAddress = billtoaddress
+
+        identity_bundle = fields.identityBundle()
+        identity_bundle.merchantId = "merchantId"
+        identity_bundle.entityId = "entityId"
+        identity_bundle.entityReference = "entityReference"
+        identity_bundle.resourceId = "resourceId"
+        identity_bundle.resourceReference = "resourceReference"
+        identity_bundle.commandId = "commandId"
+        identity_bundle.commandReference = "commandReference"
+        identity_bundle.orderReference = "orderReference"
+        transaction.identityBundle = identity_bundle
+
+        response = online.request(transaction, conf)
+        self.assertEquals('000', response['echeckCreditResponse']['response'])
+        self.assertEquals('sandbox', response['echeckCreditResponse']['location'])
+
 if __name__ == '__main__':
     unittest.main()

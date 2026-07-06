@@ -128,6 +128,47 @@ class TestEcheckSale(unittest.TestCase):
         self.assertEquals('000', response['echeckSalesResponse']['response'])
         self.assertEquals('sandbox', response['echeckSalesResponse']['location'])
 
+    def test_echeck_sale_with_identity_bundle(self):
+        transaction = fields.echeckSale()
+        transaction.reportGroup = 'Planets'
+        transaction.orderId = '12344'
+        transaction.amount = 106
+        transaction.orderSource = 'ecommerce'
+        transaction.secondaryAmount = 50
+        transaction.id = 'ThisIsID'
+
+        echeck = fields.echeckType()
+        echeck.accNum = '12345657890'
+        echeck.routingNum = '123456789'
+        echeck.checkNum = '123455'
+        echeck.accType = 'Checking'
+        echeck.ccdPaymentInformation = '12345678901234567890123456789012345678901234567890123456789012345678901234567890'
+        echeck.echeckCustomerId = "customer_v12.34"
+        transaction.echeck = echeck
+
+        billtoaddress = fields.contact()
+        billtoaddress.firstName = 'Peter'
+        billtoaddress.lastName = 'Green'
+        billtoaddress.companyName = 'Green Co'
+        billtoaddress.phone = '999-999-9999'
+        transaction.billToAddress = billtoaddress
+
+        identity_bundle = fields.identityBundle()
+        identity_bundle.merchantId = "merchantId"
+        identity_bundle.entityId = "entityId"
+        identity_bundle.entityReference = "entityReference"
+        identity_bundle.resourceId = "resourceId"
+        identity_bundle.resourceReference = "resourceReference"
+        identity_bundle.commandId = "commandId"
+        identity_bundle.commandReference = "commandReference"
+        identity_bundle.orderReference = "orderReference"
+        transaction.identityBundle = identity_bundle
+
+        response = online.request(transaction, conf)
+        self.assertEquals('000', response['echeckSalesResponse']['response'])
+        self.assertEquals('sandbox', response['echeckSalesResponse']['location'])
+
+
 
     # not valid for xsd version 12.7
     # def test_echeck_sale_with_secoundary_amount_and_ccd_longer_80(self):

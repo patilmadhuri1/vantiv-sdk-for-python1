@@ -76,5 +76,31 @@ class TestEcheckRedeposit(unittest.TestCase):
         self.assertEquals('000', response['echeckRedepositResponse']['response'])
         self.assertEquals('sandbox', response['echeckRedepositResponse']['location'])
 
+    def test_echeck_redeposit_with_identity_bundle(self):
+        transaction = fields.echeckRedeposit()
+        transaction.cnpTxnId = 123456
+        transaction.id = 'ThisIsID'
+
+        token = fields.echeckTokenType()
+        token.cnpToken = '1234565789012'
+        token.routingNum = '123456789'
+        token.accType = 'Checking'
+        transaction.echeckToken = token
+
+        identity_bundle = fields.identityBundle()
+        identity_bundle.merchantId = "merchantId"
+        identity_bundle.entityId = "entityId"
+        identity_bundle.entityReference = "entityReference"
+        identity_bundle.resourceId = "resourceId"
+        identity_bundle.resourceReference = "resourceReference"
+        identity_bundle.commandId = "commandId"
+        identity_bundle.commandReference = "commandReference"
+        identity_bundle.orderReference = "orderReference"
+        transaction.identityBundle = identity_bundle
+
+        response = online.request(transaction, conf)
+        self.assertEquals('000', response['echeckRedepositResponse']['response'])
+        self.assertEquals('sandbox', response['echeckRedepositResponse']['location'])
+
 if __name__ == '__main__':
     unittest.main()

@@ -415,6 +415,7 @@ echeckCredit
         :var echeck: instance of :py:class:`vantivsdk.fields.echeckType`
         :var echeckToken: instance of :py:class:`vantivsdk.fields.echeckTokenType`
         :var id: String or Number
+        :var identityBundle: instance of :py:class:`vantivsdk.fields.identityBundle`
         :var merchantData: instance of :py:class:`vantivsdk.fields.merchantDataType`
         :var orderId: String or Number
         :var orderSource: String or Number
@@ -457,6 +458,7 @@ echeckRedeposit
         :var echeck: instance of :py:class:`vantivsdk.fields.echeckType`
         :var echeckToken: instance of :py:class:`vantivsdk.fields.echeckTokenType`
         :var id: String or Number
+        :var identityBundle: instance of :py:class:`vantivsdk.fields.identityBundle`
         :var merchantData: instance of :py:class:`vantivsdk.fields.merchantDataType`
         :var reportGroup: String or Number
 
@@ -473,6 +475,7 @@ echeckSale
         :var echeck: instance of :py:class:`vantivsdk.fields.echeckType`
         :var echeckToken: instance of :py:class:`vantivsdk.fields.echeckTokenType`
         :var id: String or Number
+        :var identityBundle: instance of :py:class:`vantivsdk.fields.identityBundle`
         :var merchantData: instance of :py:class:`vantivsdk.fields.merchantDataType`
         :var orderId: String or Number
         :var orderSource: String or Number
@@ -738,6 +741,14 @@ physicalCheckDebit
         :var fundingCustomerId: String or Number
         :var fundingSubmerchantId: String or Number
         :var fundsTransferId: String or Number
+        :var id: String or Number
+        :var reportGroup: String or Number
+
+queryDpoWalletBalance
+---------------------
+    .. py:class:: vantivsdk.fields.queryDpoWalletBalance
+
+        :var customerId: String or Number
         :var id: String or Number
         :var reportGroup: String or Number
 
@@ -1034,6 +1045,7 @@ vendorCredit
         :var fundsTransferId: String or Number
         :var id: String or Number
         :var reportGroup: String or Number
+        :var rtp: String or Number
         :var vendorAddress: instance of :py:class:`vantivsdk.fields.address`
         :var vendorName: String or Number
 

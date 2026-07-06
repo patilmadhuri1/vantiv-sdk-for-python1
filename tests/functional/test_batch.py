@@ -39,14 +39,14 @@ import datetime
 
 conf = utils.Configuration()
 
-preliveStatus = "down"
+preliveStatus = ""
 if "preliveStatus" in os.environ:
    preliveStatus = os.environ['preliveStatus']
 else:
    print("preliveStatus environment variable is not defined. Defaulting to down.")
 
 class TestBatch(unittest.TestCase):
-
+    #Tested with all other order_sorce
     @unittest.skipIf(preliveStatus.lower() == 'down', "prelive not available")
     def test_batch_submit(self):
         # Initial Transactions container
@@ -176,6 +176,7 @@ class TestBatch(unittest.TestCase):
 
         authorization.accountFundingTransactionData = accountfundingtransactiondata
         authorization.prefferedCustomer = True
+
         # Add transaction to container
         transactions.add(authorization)
 
@@ -276,6 +277,101 @@ class TestBatch(unittest.TestCase):
         translateToLow.id = 'thisisid'
         # Add transaction to container
         transactions.add(translateToLow)
+
+        echeckSale = fields.echeckSale()
+        echeckSale.reportGroup = 'Planets'
+        echeckSale.orderId = '12344'
+        echeckSale.amount = 106
+        echeckSale.orderSource = 'ecommerce'
+        echeckSale.secondaryAmount = 50
+        echeckSale.id = 'ThisIsID'
+
+        echeck = fields.echeckType()
+        echeck.accNum = '12345657890'
+        echeck.routingNum = '123456789'
+        echeck.checkNum = '123455'
+        echeck.accType = 'Checking'
+        echeck.ccdPaymentInformation = '12345678901234567890123456789012345678901234567890123456789012345678901234567890'
+        echeck.echeckCustomerId = "customer_v12.34"
+        echeckSale.echeck = echeck
+
+        billtoaddress = fields.contact()
+        billtoaddress.firstName = 'Peter'
+        billtoaddress.lastName = 'Green'
+        billtoaddress.companyName = 'Green Co'
+        billtoaddress.phone = '999-999-9999'
+        echeckSale.billToAddress = billtoaddress
+
+        identity_bundle = fields.identityBundle()
+        identity_bundle.merchantId = "merchantId"
+        identity_bundle.entityId = "entityId"
+        identity_bundle.entityReference = "entityReference"
+        identity_bundle.resourceId = "resourceId"
+        identity_bundle.resourceReference = "resourceReference"
+        identity_bundle.commandId = "commandId"
+        identity_bundle.commandReference = "commandReference"
+        identity_bundle.orderReference = "orderReference"
+        echeckSale.identityBundle = identity_bundle
+
+        transactions.add(echeckSale)
+
+        echeckCredit = fields.echeckCredit()
+        echeckCredit.reportGroup = 'Planets'
+        echeckCredit.orderId = '12344'
+        echeckCredit.amount = 106
+        echeckCredit.secondaryAmount = 50
+        echeckCredit.orderSource = 'ecommerce'
+        echeckCredit.id = 'ThisIsID'
+
+        echeck = fields.echeckType()
+        echeck.accNum = '12345657890'
+        echeck.routingNum = '123456789'
+        echeck.checkNum = '123455'
+        echeck.accType = 'Checking'
+        echeck.accountId = 'account'
+        echeckCredit.echeck = echeck
+
+        billtoaddress = fields.contact()
+        billtoaddress.firstName = 'Peter'
+        billtoaddress.lastName = 'Green'
+        billtoaddress.companyName = 'Green Co'
+        billtoaddress.phone = '999-999-9999'
+        echeckCredit.billToAddress = billtoaddress
+
+        identity_bundle = fields.identityBundle()
+        identity_bundle.merchantId = "merchantId"
+        identity_bundle.entityId = "entityId"
+        identity_bundle.entityReference = "entityReference"
+        identity_bundle.resourceId = "resourceId"
+        identity_bundle.resourceReference = "resourceReference"
+        identity_bundle.commandId = "commandId"
+        identity_bundle.commandReference = "commandReference"
+        identity_bundle.orderReference = "orderReference"
+        echeckCredit.identityBundle = identity_bundle
+        transactions.add(echeckCredit)
+
+        echeckRedeposit = fields.echeckRedeposit()
+        echeckRedeposit.cnpTxnId = 123456
+        echeckRedeposit.id = 'ThisIsID'
+
+        token = fields.echeckTokenType()
+        token.cnpToken = '1234565789012'
+        token.routingNum = '123456789'
+        token.accType = 'Checking'
+        echeckRedeposit.echeckToken = token
+
+        identity_bundle = fields.identityBundle()
+        identity_bundle.merchantId = "merchantId"
+        identity_bundle.entityId = "entityId"
+        identity_bundle.entityReference = "entityReference"
+        identity_bundle.resourceId = "resourceId"
+        identity_bundle.resourceReference = "resourceReference"
+        identity_bundle.commandId = "commandId"
+        identity_bundle.commandReference = "commandReference"
+        identity_bundle.orderReference = "orderReference"
+        echeckRedeposit.identityBundle = identity_bundle
+        transactions.add(echeckRedeposit)
+
 
         filename = 'batch_test_%s' % datetime.datetime.now().strftime("%Y%m%d%H%M%S%f")
 

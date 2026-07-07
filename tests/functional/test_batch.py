@@ -39,7 +39,7 @@ import datetime
 
 conf = utils.Configuration()
 
-preliveStatus = ""
+preliveStatus = "down"
 if "preliveStatus" in os.environ:
    preliveStatus = os.environ['preliveStatus']
 else:
@@ -176,7 +176,6 @@ class TestBatch(unittest.TestCase):
 
         authorization.accountFundingTransactionData = accountfundingtransactiondata
         authorization.prefferedCustomer = True
-
         # Add transaction to container
         transactions.add(authorization)
 
